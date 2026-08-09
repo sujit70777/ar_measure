@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- "required=false" declares this app works on devices without ARCore
+         support (Google Play still lists the app for them); ar_measure
+         does its own runtime check via ArMeasure.isSupported() /
+         ArCoreApk.checkAvailability instead of gating installation. -->
+    <uses-feature
+        android:name="android.hardware.camera.ar"
+        android:required="false" />
+
+    <application>
+        <!-- "optional" mirrors the uses-feature above: Google Play Services
+             for AR is installed/updated on demand rather than required
+             up front. Host apps that only ever run in AR-required contexts
+             may override this to "required" in their own manifest. -->
+        <meta-data
+            android:name="com.google.ar.core"
+            android:value="optional" />
+    </application>
+</manifest>

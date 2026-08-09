@@ -6,19 +6,20 @@
 // For more information about Flutter integration tests, please see
 // https://flutter.dev/to/integration-testing
 
+import 'package:ar_measure/ar_measure.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
-
-import 'package:ar_measure/ar_measure.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('getPlatformVersion test', (WidgetTester tester) async {
-    final ArMeasure plugin = ArMeasure();
-    final String? version = await plugin.getPlatformVersion();
-    // The version string depends on the host platform running the test, so
-    // just assert that some non-empty string is returned.
+  testWidgets('isSupported reports a bool', (WidgetTester tester) async {
+    final supported = await ArMeasure.isSupported();
+    expect(supported, isA<bool>());
+  });
+
+  testWidgets('getPlatformVersion reports a non-empty string', (WidgetTester tester) async {
+    final version = await ArMeasure.getPlatformVersion();
     expect(version?.isNotEmpty, true);
   });
 }
