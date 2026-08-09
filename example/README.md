@@ -1,6 +1,24 @@
 # ar_measure_example
 
-Demonstrates how to use the ar_measure plugin.
+Demonstrates every feature of the `ar_measure` plugin: line measurement,
+polygon/area measurement, room scanning, AR-anchored photo export, and the
+non-AR object-scale fallback. See `lib/screens/` for one screen per feature.
+
+## Running this example
+
+This repository was authored without a local Flutter/Xcode/Android SDK
+install, so the native `android/` and `ios/` *runner* projects for this
+example app are not checked in yet (the plugin's own `android/` and `ios/`
+implementation folders one level up *are* checked in). Generate them first:
+
+```sh
+cd example
+flutter create --platforms=android,ios .
+```
+
+Then add the Android/iOS setup described in the root `README.md`
+(camera permission handling, `NSCameraUsageDescription`, etc.) before
+running on a device with `flutter run`.
 
 ## Getting Started
 

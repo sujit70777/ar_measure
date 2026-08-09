@@ -29,6 +29,11 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
 
+  # Used only by the object-scale reference fallback demo, to show that
+  # ar_measure doesn't require a `camera` dependency for its own AR path —
+  # host apps that want the fallback mode bring their own camera preview.
+  camera: ^0.11.0
+
 dev_dependencies:
   integration_test:
     sdk: flutter
