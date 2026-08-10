@@ -34,6 +34,12 @@ dependencies:
   # host apps that want the fallback mode bring their own camera preview.
   camera: ^0.11.0
 
+  # ar_measure creates its ARCore/ARKit session as soon as the native view
+  # starts, but it doesn't request the runtime CAMERA permission itself —
+  # that's left to the host app. permission_handler drives that request
+  # here before any AR screen is shown.
+  permission_handler: ^11.3.1
+
 dev_dependencies:
   integration_test:
     sdk: flutter

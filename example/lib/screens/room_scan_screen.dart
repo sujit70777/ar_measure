@@ -1,6 +1,8 @@
 import 'package:ar_measure/ar_measure.dart';
 import 'package:flutter/material.dart';
 
+import '../widgets/camera_permission_gate.dart';
+
 /// Walk the perimeter of a room, tapping each corner in turn, then close
 /// the loop to see wall lengths, total perimeter, floor area, and a simple
 /// 2D floor plan — the "Room Scan" stretch feature described in the
@@ -28,56 +30,58 @@ class _RoomScanScreenState extends State<RoomScanScreen> {
       appBar: AppBar(title: const Text('Room scan')),
       body: result != null
           ? _ResultView(result: result, onRestart: () => setState(() => _result = null))
-          : Stack(
-              children: [
-                ArMeasureView(
-                  config: _config,
-                  onControllerCreated: (controller) {
-                    setState(() {
-                      _controller = controller;
-                      _roomScan = RoomScanController(controller);
-                    });
-                  },
-                ),
-                if (_controller != null) ArMeasureOverlay(controller: _controller!, config: _config),
-                if (roomScan != null)
-                  Positioned(
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    child: SafeArea(
-                      child: Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: StreamBuilder<List<AnchorPoint>>(
-                          stream: _controller!.anchors,
-                          builder: (context, snapshot) {
-                            final count = snapshot.data?.length ?? 0;
-                            return Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                _Pill(text: '$count corner${count == 1 ? '' : 's'} placed'),
-                                Row(
-                                  children: [
-                                    TextButton(
-                                      onPressed: count == 0 ? null : roomScan.undoLastCorner,
-                                      child: const Text('Undo'),
-                                    ),
-                                    FilledButton(
-                                      onPressed: count < 3
-                                          ? null
-                                          : () => setState(() => _result = roomScan.finish()),
-                                      child: const Text('Finish'),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            );
-                          },
+          : CameraPermissionGate(
+              child: Stack(
+                children: [
+                  ArMeasureView(
+                    config: _config,
+                    onControllerCreated: (controller) {
+                      setState(() {
+                        _controller = controller;
+                        _roomScan = RoomScanController(controller);
+                      });
+                    },
+                  ),
+                  if (_controller != null) ArMeasureOverlay(controller: _controller!, config: _config),
+                  if (roomScan != null)
+                    Positioned(
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      child: SafeArea(
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: StreamBuilder<List<AnchorPoint>>(
+                            stream: _controller!.anchors,
+                            builder: (context, snapshot) {
+                              final count = snapshot.data?.length ?? 0;
+                              return Row(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                children: [
+                                  _Pill(text: '$count corner${count == 1 ? '' : 's'} placed'),
+                                  Row(
+                                    children: [
+                                      TextButton(
+                                        onPressed: count == 0 ? null : roomScan.undoLastCorner,
+                                        child: const Text('Undo'),
+                                      ),
+                                      FilledButton(
+                                        onPressed: count < 3
+                                            ? null
+                                            : () => setState(() => _result = roomScan.finish()),
+                                        child: const Text('Finish'),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
                         ),
                       ),
                     ),
-                  ),
-              ],
+                ],
+              ),
             ),
     );
   }

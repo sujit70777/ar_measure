@@ -1,6 +1,7 @@
 import 'package:ar_measure/ar_measure.dart';
 import 'package:flutter/material.dart';
 
+import '../widgets/camera_permission_gate.dart';
 import 'export_preview_screen.dart';
 
 /// Demonstrates the core [ArMeasureView] + [ArMeasureOverlay] flow for
@@ -49,14 +50,16 @@ class _ArMeasureScreenState extends State<ArMeasureScreen> {
           ),
         ],
       ),
-      body: Stack(
-        children: [
-          ArMeasureView(
-            config: _config,
-            onControllerCreated: (created) => setState(() => _controller = created),
-          ),
-          if (controller != null) ArMeasureOverlay(controller: controller, config: _config),
-        ],
+      body: CameraPermissionGate(
+        child: Stack(
+          children: [
+            ArMeasureView(
+              config: _config,
+              onControllerCreated: (created) => setState(() => _controller = created),
+            ),
+            if (controller != null) ArMeasureOverlay(controller: controller, config: _config),
+          ],
+        ),
       ),
     );
   }
